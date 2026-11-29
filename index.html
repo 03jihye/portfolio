@@ -2343,7 +2343,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const cur=$('#cur');let mx=innerWidth/2,my=innerHeight/2;
 let curRaf=0;const curMove=()=>{curRaf=0;cur.style.transform=`translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch'){cur.style.display='none';return}cur.style.display='';mx=e.clientX;my=e.clientY;if(!curRaf)curRaf=requestAnimationFrame(curMove);
- let hot=e.target.closest('a,button,[data-lb],#sheetStage,.sdgo');if(hot&&hot.matches('[data-lb]')&&hot.closest('#gpage'))hot=null;cur.classList.toggle('big',!!hot);cur.textContent=hot?(hot.matches('[data-lb],#sheetStage')?'ZOOM':'VIEW'):''});
+ let hot=e.target.closest('a,button,[data-lb],#sheetStage,.sdgo');if(hot&&hot.closest('.stk,#stgrid'))hot=null;if(hot&&hot.matches('[data-lb]')&&hot.closest('#gpage'))hot=null;cur.classList.toggle('big',!!hot);cur.textContent=hot?(hot.matches('[data-lb],#sheetStage')?'ZOOM':'VIEW'):''});
 
 
 
