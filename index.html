@@ -1876,6 +1876,7 @@ section:has(> .ockey){padding-top:0!important}
 #gpage .gparts .gp{transition:filter .25s,border-color .25s,box-shadow .25s}#gpage .gparts .gp:hover{filter:brightness(1.18);border-color:#ffffff38!important;box-shadow:0 14px 40px -12px #0009}
 #gpage .gparts:has(.gp:hover) .gp:not(:hover){filter:brightness(.62) saturate(.75)}
 #gpage .gog{transition:filter .25s,border-color .25s,box-shadow .25s}#gpage .gog:hover{filter:brightness(1.15);border-color:#ffffff38!important;box-shadow:0 14px 40px -12px #0009}#gpage :has(> .gog:hover) > .gog:not(:hover){filter:brightness(.62) saturate(.75)}
+.selx .c3d{margin:10px 0 14px;font-size:13px;color:#ffffff80;line-height:1.5;max-height:0;opacity:0;overflow:hidden;transition:opacity .3s,max-height .3s}.selx.v3d .c3d{max-height:60px;opacity:1}
 </style>
 </head>
 <body>
@@ -1935,7 +1936,7 @@ section:has(> .ockey){padding-top:0!important}
     <div class="selin">
       <span class="label mono sellb">01-A — 캐릭터 시트<b id="selno">01 / 03</b></span>
       <h3 class="selname" id="selname"></h3>
-      <div class="seg" role="tablist"><button type="button" class="on" data-v="2d">2D 시트</button><button type="button" data-v="3d">3D 적용</button><i></i></div>
+      <div class="seg" role="tablist"><button type="button" class="on" data-v="2d">2D 시트</button><button type="button" data-v="3d">3D 적용</button><i></i></div><p class="c3d">3D 모델링은 사내 3D 아티스트 작업입니다. 원화를 바탕으로 제작되었습니다.</p>
       <ul class="selpts" id="selpts"></ul>
       <div class="pchips" id="vchips" role="tablist" aria-label="캐릭터 선택"></div>
     </div>
@@ -1950,7 +1951,7 @@ section:has(> .ockey){padding-top:0!important}
     <div class="selin">
       <span class="label mono sellb">01-B — 스킨 베리에이션<b id="sk2no"></b></span>
       <h3 class="selname" id="sk2name"></h3>
-      <div class="seg" id="sk2seg" role="tablist"><button type="button" class="on" data-v="2d">2D 원화</button><button type="button" data-v="3d">3D 적용</button><i></i></div>
+      <div class="seg" id="sk2seg" role="tablist"><button type="button" class="on" data-v="2d">2D 원화</button><button type="button" data-v="3d">3D 적용</button><i></i></div><p class="c3d">3D 모델링은 사내 3D 아티스트 작업입니다. 원화를 바탕으로 제작되었습니다.</p>
       <ul class="selpts" id="sk2pts"></ul>
       <div class="swrow"><div class="sws" id="sk2sw"></div><div class="pchips" id="sk2chips"></div></div>
     </div>
@@ -2186,7 +2187,7 @@ const models=["img/model-twins.webp", "img/model-musician.webp", "img/model-pika
 
 /* 스킨 베리에이션: 선택 화면 */
 {const SK=[ {k:'s',n:'카메라맨 스킨',av:'img/av-camera.webp',c:'#e0393e',vars:[['img/camsheet-red-cut.webp?v=4','img/cam3d-red.webp'],['img/camsheet-yellow-cut.webp?v=4','img/cam3d-yellow.webp'],['img/camsheet-mint-cut.webp?v=4','img/cam3d-mint.webp']],rows:3,cols:['#e0393e','#f5c518','#2fd3b4'],td3:1,
-  info:[['📷','카메라 모티프 유지','헬멧·가방·보드까지 카메라 모티프를 달았습니다.'],['🎨','배색 3종','아래 색을 눌러 바꿔 보세요.'],['✨','배색 3종 · 3D 적용','빨강 · 노랑 · 민트, 모두 3D로 적용됐습니다.']]}];
+  info:[['📷','카메라 모티프 유지','헬멧·가방·보드까지 카메라 모티프를 달았습니다.'],['🎨','배색 3종','아래 색을 눌러 바꿔 보세요.'],['✨','배색 3종 · 3D 적용','빨강 · 노랑 · 민트, 모두 3D 모델에 반영됐습니다.']]}];
  const box=$('#skins'),strip=$('#sk2strip'),mi=$('#sk2img'),sw=$('#sk2sw'),chips=$('#sk2chips'),seg=$('#sk2seg');let cur=-1,row=0;
  chips.innerHTML=SK.map(x=>`<button type="button" class="pchip" style="--c:${x.c}"><span class="ring"><img src="${x.av}" alt=""></span><span class="nm">${x.n.replace(' 스킨','')}</span></button>`).join('');
  const cards=[...chips.children];SK.forEach(x=>{(x.vars||[]).forEach(t=>t.forEach(u=>{const i=new Image();i.src=u}))});
