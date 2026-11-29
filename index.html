@@ -1818,7 +1818,7 @@ section:has(> .ockey){padding-top:0!important}
 @media (max-width:900px){.ra2{grid-template-columns:1fr!important}}
 .ra2{grid-template-columns:1fr 1fr!important}
 #gpage .gparts .gp:hover img,#gpage .gparts .gp img:hover,#gpage .gstep figure img:hover,#gpage .gost img:hover,#gpage .gnext:hover img{transform:none!important}
-#gpage .gparts .gp:hover{background:var(--cell,#17161d)!important}
+
 .gparts.merge.big{--cell:#17161d;--lbc:#ffffff70;grid-auto-rows:auto!important}.gparts.merge.big .gp{padding:44px 18px 18px!important}.gparts.merge.big .gp img{max-height:none!important;filter:none!important;border-radius:8px}
 .gparts.merge:not(.big){--cell:radial-gradient(120% 90% at 50% 0%,#1d4a6b,#0f2a40 60%,#0b1f30);--lbc:#f3d9a4}
 .gparts.merge:not(.big) .gp{border:1px solid #ffffff12!important}
@@ -1860,7 +1860,8 @@ section:has(> .ockey){padding-top:0!important}
 .introin{align-items:center;text-align:center}.introtx{margin-inline:auto}.introsc{left:50%!important;transform:translateX(-50%)}
 #cur.big{background:#ff3b5c38!important;border:1.5px solid #ff5c78!important;box-shadow:0 0 14px 2px #ff3b5c55!important;backdrop-filter:none!important}#cur.big::before{opacity:.25!important}
 #selno,#sk2no{display:none!important}
-#gpage .gparts.merge.big .gp:nth-child(1){background:#16151b!important;border-color:#ffffff10!important}#gpage .gparts.merge.big .gp:nth-child(1) img{filter:saturate(.55) brightness(.7)!important}#gpage .gparts.merge.big .gp:nth-child(1) .lb,#gpage .gparts.merge.big .gp:nth-child(1)>span{opacity:.6}#gpage .gparts.merge.big .gp:nth-child(2){background:radial-gradient(120% 90% at 50% 0%,#1f557a,#0f2a40 65%)!important;border:1px solid #f3d9a466!important;box-shadow:0 0 0 1px #f3d9a422,0 18px 50px -10px #2a7ab055}
+#gpage .gparts .gp{transition:filter .25s,border-color .25s,box-shadow .25s}#gpage .gparts .gp:hover{filter:brightness(1.18);border-color:#ffffff38!important;box-shadow:0 14px 40px -12px #0009}
+#gpage .gparts:has(.gp:hover) .gp:not(:hover){filter:brightness(.62) saturate(.75)}
 </style>
 </head>
 <body>
