@@ -1598,6 +1598,7 @@ section:has(> .ockey){padding-top:0!important}
 .sdtx p{margin:0;font-size:15.5px;line-height:1.7;color:var(--dim)}
 .sdrole{margin-top:10px;font-size:13.5px;color:var(--mute)}
 .sdmore{display:inline-block;margin-top:14px}
+.sdedit video{aspect-ratio:16/9!important;background:#1a1a1f}.sdnote{display:block;margin-top:8px;color:var(--mute);opacity:.8}
 .sdstill img,.sdstill video{cursor:default!important}.sdgo{cursor:pointer}.sdgo img{cursor:pointer!important;transition:transform .5s}.sdgo:hover img{transform:translateY(-6px)}
 #intro{height:200vh!important}
 
@@ -2045,7 +2046,7 @@ body{word-break:keep-all;overflow-wrap:break-word}p,dd,li,figcaption,.gtx p,.gin
     </div>
     <div class="sdgrid">
       <figure class="sdvid"><video src="img/office.mp4" poster="img/office-poster.webp" muted autoplay loop playsinline preload="metadata" aria-label="새판 스튜디오 AI 오피스에서 에이전트 직원들이 일하는 영상"></video><span class="live mono">● LIVE</span><figcaption class="sdtx"><span class="mono sdtop">AI 에이전트 · 1인 개발</span><h4>새판 스튜디오 · AI 오피스</h4><p>기획, 아트, 개발, 사운드, 마케팅을 맡은 에이전트들이 각자 자리에서 일하는 사무실.</p><div class="sdrole">방향 · 그림 · 최종 판단은 직접</div></figcaption></figure>
-      <figure class="sdvid sdstill"><video src="img/sticker-play.mp4" poster="img/sticker-play-poster.webp" muted autoplay loop playsinline preload="metadata" aria-label="스티커 게임 설산 맵 플레이 영상"></video><figcaption class="sdtx"><span class="mono sdtop">2D · 팀 프로젝트</span><h4>Sticker Puzzle Adventure</h4><p>정답이 없는 퍼즐. 상상한 만큼 풀리는 동화.</p><div class="sdrole">아트 · 맵 에디터 제작</div></figcaption></figure></figure>
+      <figure class="sdvid sdstill sdedit"><video class="hover-video" src="img/editor-process.mp4" poster="img/editor-process-poster.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="스티커 게임 맵 에디터 제작 과정 영상"></video><figcaption class="sdtx"><span class="mono sdtop">2D · 팀 프로젝트 · 맵 에디터</span><h4>Sticker Puzzle Adventure</h4><p>직접 만든 맵 에디터로 타일을 칠하고 나무를 심어 맵을 만듭니다. 칠하면 테두리가 저절로 이어지고, 7개 지역 테마의 맵을 한 번에 Unity로 보냅니다.</p><div class="sdrole">아트 · 맵 에디터 제작</div><small class="sdnote">※ 영상 속 Unity 적용 장면은 과정을 재구성한 화면입니다.</small></figcaption></figure></figure>
     </div>
   </div>
 </section>
@@ -2425,6 +2426,10 @@ if(!reduce)setTimeout(()=>{const t0=performance.now(),dur=1100,w=W,h=H,wide=inne
  const fix=root=>{const n=minfs();(root||document.body).querySelectorAll('*').forEach(e=>{if(e.closest('#hdr,svg,script,style'))return;if(!e.dataset.fs0){if(![...e.childNodes].some(x=>x.nodeType===3&&x.textContent.trim()))return;e.dataset.fs0=parseFloat(getComputedStyle(e).fontSize)}const f0=+e.dataset.fs0;e.style.fontSize=f0<n?n+'px':''})};
  let t=0;const q=r=>{clearTimeout(t);t=setTimeout(()=>fix(r),120)};addEventListener('resize',()=>{document.querySelectorAll('[data-fs0]').forEach(e=>{e.style.fontSize='';delete e.dataset.fs0});q()});
  addEventListener('load',()=>fix());fix();const gp=document.getElementById('gpage');if(gp)new MutationObserver(()=>q(gp)).observe(gp,{childList:true,subtree:true})}
+/* 맵 에디터 영상: 마우스 올리면 재생, 휴대폰은 화면에 들어오면 재생 */
+document.querySelectorAll('.hover-video').forEach(v=>{const canHover=matchMedia('(hover:hover)').matches;
+ if(canHover){const box=v.closest('figure')||v;box.addEventListener('mouseenter',()=>{try{v.currentTime=0}catch(e){}v.play().catch(()=>{})});box.addEventListener('mouseleave',()=>{v.pause();try{v.currentTime=0}catch(e){}v.load()})}
+ else new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.5}).observe(v)});
 /* 화면 밖 애니메이션 멈추기 */
 {const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offv',!e.isIntersecting)),{rootMargin:'200px'});
  document.querySelectorAll('.stmqt,#cimg,#selimg,#sk2img,.pl').forEach(el=>io.observe(el))}
